@@ -66,9 +66,7 @@ N'hésitez pas à ouvrir une issue ou une pull request.
 Licence
 MIT License
 
-💡 **Conseils :**  
-1. Quand tu ajouteras les images dans le dossier `screenshots/`, elles s’afficheront automatiquement.  
-2. N’oublie pas de remplacer le lien `https://github.com/votre-utilisateur/e-learning.git` par le lien réel de ton dépôt GitHub.  
+  
 
 
 
