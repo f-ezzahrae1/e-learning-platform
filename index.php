@@ -1,6 +1,6 @@
 <?php
-include('db.php');
-include('includes/course_images.php');
+include('backend/db.php');
+include('backend/includes/course_images.php');
 session_start();
 
 // Récupérer les cours populaires
@@ -24,6 +24,8 @@ $popular_courses = $stmt->fetchAll();
     <title>E-Learning Platform</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="css/style.css">
     <style>
         body {
@@ -111,26 +113,26 @@ $popular_courses = $stmt->fetchAll();
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="courses.php">Cours</a>
+                            <a class="nav-link" href="frontend/courses.php">Cours</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="categories.php">Catégories</a>
+                            <a class="nav-link" href="frontend/categories.php">Catégories</a>
                         </li>
                     </ul>
                     <ul class="navbar-nav">
                         <?php if(isset($_SESSION['user_id'])): ?>
                             <li class="nav-item">
-                                <a class="nav-link" href="dashboard.php">Tableau de bord</a>
+                                <a class="nav-link" href="frontend/dashboard.php">Tableau de bord</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="logout.php">Déconnexion</a>
+                                <a class="nav-link" href="backend/logout.php">Déconnexion</a>
                             </li>
                         <?php else: ?>
                             <li class="nav-item">
-                                <a class="nav-link" href="login.php">Connexion</a>
+                                <a class="nav-link" href="frontend/login.php">Connexion</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="register.php">Inscription</a>
+                                <a class="nav-link" href="frontend/register.php">Inscription</a>
                             </li>
                         <?php endif; ?>
                     </ul>
@@ -143,7 +145,7 @@ $popular_courses = $stmt->fetchAll();
             <div class="container">
                 <h1 class="display-4 mb-4">Bienvenue sur notre plateforme d'apprentissage en ligne</h1>
                 <p class="lead mb-5">Découvrez des cours de qualité dispensés par des experts. Apprenez à votre rythme, où que vous soyez.</p>
-                <a href="courses.php" class="btn btn-primary btn-lg">Commencer maintenant</a>
+                <a href="frontend/courses.php" class="btn btn-primary btn-lg">Commencer maintenant</a>
             </div>
         </section>
 
@@ -178,7 +180,7 @@ $popular_courses = $stmt->fetchAll();
                                     <small class="text-muted">
                                         <i class="fas fa-users"></i> <?php echo $course['enrollment_count']; ?> étudiants
                                     </small>
-                                    <a href="course-details.php?id=<?php echo $course['id']; ?>" class="btn btn-sm btn-outline-primary">
+                                    <a href="frontend/course-details.php?id=<?php echo $course['id']; ?>" class="btn btn-sm btn-outline-primary">
                                         En savoir plus
                                     </a>
                                 </div>
@@ -190,7 +192,7 @@ $popular_courses = $stmt->fetchAll();
         </section>
     </div>
     
-    <?php include('includes/footer.php'); ?>
+    <?php include('frontend/includes/footer.php'); ?>
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
